@@ -166,11 +166,11 @@ sudo nmap -sU 192.168.62.131
 
 ### Idle Scan o escaneig amb zombie (-sI)
 
-L'idle scan (també «idle/zombie scan») és la tècnica d'escaneig **més sigil·losa** que té Nmap: permet escanejar un objectiu **sense que els paquets surtin mai amb la teva IP**. L'objectiu només veu el trànsit d'una tercera màquina, el **zombie**, i mai sabrà qui l'ha escanejat de debò. Per això és un exemple molt bo per entendre com funciona TCP/IP per dins.
+L'idle scan (també «idle/zombie scan») és la tècnica d'escaneig **més sigil·losa** que té Nmap: permet escanejar un objectiu **sense que els paquets surtin mai amb la teva IP**. L'objectiu només veu el trànsit d'una tercera màquina, el **zombie**, i no pot identificar l'origen real de l'escaneig. Per això és un exemple adequat per entendre com funciona TCP/IP per dins.
 
 #### Per què funciona: l'IPID
 
-Cada paquet IP porta un camp **IPID** (identificador de fragment). Alguns sistemes antics assignen aquest número **de forma incremental i global**: cada paquet que envien, sigui a qui sigui, puja l'IPID en 1. Això és el que es pot espiar.
+Cada paquet IP porta un camp **IPID** (identificador de fragment). Alguns sistemes antics assignen aquest número **de forma incremental i global**: cada paquet que envien, sigui a qui sigui, puja l'IPID en 1. Aquest comportament és el que permet deduir l'estat dels ports.
 
 La idea és:
 
@@ -204,7 +204,7 @@ sequenceDiagram
 Perquè la tècnica funcioni, el zombie ha de tenir **dues** propietats:
 
 - **IPID incremental i global.** És la condició clau. Els sistemes operatius moderns (Windows 10/11, Linux i macOS actuals) generen l'IPID de manera **aleatòria o per connexió**, precisament per evitar aquest atac, i per tant **no serveixen de zombie**.
-- **Poc o gens de trànsit.** Si el zombie està enviant paquets pel seu compte, el seu IPID puja sol i «embruta» la mesura. Per això s'anomena *idle* (ociós): ha d'estar quiet.
+- **Poc o gens de trànsit.** Si el zombie envia paquets per altres motius, el seu IPID s'incrementa i altera la mesura. Per això s'anomena *idle* (inactiu): no ha de generar trànsit propi.
 
 Comprova si un candidat serveix amb l'script `ipidseq`:
 
@@ -217,7 +217,7 @@ Si la sortida diu **`Incremental!`**, el zombie serveix. Si diu `All zeros`, `Ra
 
 #### Com muntar un zombie a classe (Windows 7)
 
-Com que les màquines modernes no serveixen, **per fer la demo en directe caldrà afegir a la xarxa una màquina adient**. Un **Windows 7** és un candidat excel·lent: la seva pila de xarxa fa servir IPID incremental global i, acabat d'instal·lar i quiet, gairebé no genera trànsit.
+Com que les màquines modernes no serveixen, **per fer la demo en directe caldrà afegir a la xarxa una màquina adient**. Un **Windows 7** compleix les dues condicions: la seva pila de xarxa fa servir IPID incremental global i, amb una instal·lació neta i sense activitat, genera molt poc trànsit.
 
 Passos per preparar-lo:
 
@@ -226,7 +226,7 @@ Passos per preparar-lo:
 3. **Deixa'l ociós:** sense navegador obert ni actualitzacions en marxa, perquè l'IPID no pugi sol. Convé desconnectar-lo d'Internet (és el que ja fa el mode Host-Only).
 4. **Obre un port que respongui amb RST**, com el 445 (SMB). Windows 7 el sol tenir disponible; si no, en val qualsevol port tancat que respongui.
 
-> ⚠️ **Seguretat:** Windows 7 no té suport i és insegur. Posa'l **només a la Host-Only, aïllat i sense sortida a Internet**, i apaga'l quan acabis la demo. No és una màquina per deixar encesa.
+> ⚠️ **Seguretat:** Windows 7 no té suport i és insegur. Posa'l **només a la Host-Only, aïllat i sense sortida a Internet**, i apaga'l quan acabis la demo. No s'ha de mantenir en funcionament fora de la demostració.
 
 #### L'escaneig
 

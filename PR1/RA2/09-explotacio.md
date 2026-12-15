@@ -6,7 +6,7 @@
 
 # 2.7 · Explotació de vulnerabilitats
 
-Explotar una vulnerabilitat és demostrar que és real i que té conseqüències. En una auditoria ètica l'objectiu no és «entrar com sigui», sinó fer una **prova de concepte (PoC)** controlada i proposar com evitar-ho.
+Explotar una vulnerabilitat és demostrar que és real i que té conseqüències. En una auditoria ètica l'objectiu no és obtenir accés a qualsevol preu, sinó fer una **prova de concepte (PoC)** controlada i proposar com evitar-ho.
 
 ## Conceptes bàsics
 
@@ -15,7 +15,7 @@ Explotar una vulnerabilitat és demostrar que és real i que té conseqüències
 - **Explotació remota:** es fa des d'una altra màquina, per la xarxa.
 - **Explotació local:** cal tenir ja accés a la màquina (per exemple, un usuari sense privilegis).
 - **Escalada de privilegis:** passar d'un usuari normal a `root` o administrador, per exemple aprofitant un binari amb el bit **SUID** o una tasca `cron` mal configurada.
-- **Prova de concepte (PoC):** demostració mínima que la vulnerabilitat és explotable, sense fer més mal del necessari.
+- **Prova de concepte (PoC):** demostració mínima que la vulnerabilitat és explotable, sense causar cap dany addicional al sistema.
 
 ## Metasploit
 
@@ -24,11 +24,11 @@ Explotar una vulnerabilitat és demostrar que és real i que té conseqüències
 - **auxiliary:** escàners i proves que no exploten res (per exemple, provar contrasenyes SSH).
 - **exploit:** aprofiten una vulnerabilitat.
 - **payload:** el que s'executa després (per exemple, *meterpreter*).
-- **post:** accions un cop dins (recollir informació, escalar privilegis).
+- **post:** accions posteriors a l'accés (recollir informació, escalar privilegis).
 
 El flux habitual a `msfconsole` és `search` → `use` → `show options` → `set RHOSTS ...` → `run`.
 
-## Professional o *script kiddie*?
+## Diferència entre un professional i un *script kiddie*
 
 Un **script kiddie** executa eines sense entendre què fan. Un professional sap què explota, per què funciona, quin impacte pot tenir abans de llançar-ho i com es mitiga. Per això, a cada PoC has d'explicar el perquè, no només les ordres.
 
@@ -54,7 +54,7 @@ Cada atac té una defensa. Saber-la és tan important com saber fer l'atac.
 | Força bruta SSH | Es proven contrasenyes fins encertar-ne una | Autenticació amb claus, Fail2ban, desactivar l'accés de root |
 | LLMNR/NBT-NS i SMB relay | Windows respon a peticions de noms falses i envia credencials | Desactivar LLMNR i NBT-NS per GPO, signatura SMB obligatòria |
 | Kerberoasting i AS-REP roasting | Es demanen tiquets Kerberos i es trenquen les contrasenyes fora de línia | Contrasenyes llargues als comptes de servei, gMSA, preautenticació activada |
-| SUID i cron mal configurats | Un usuari normal acaba executant coses com a root | Revisar els binaris SUID i els permisos dels scripts de cron |
+| SUID i cron mal configurats | Un usuari sense privilegis aconsegueix executar ordres com a root | Revisar els binaris SUID i els permisos dels scripts de cron |
 | NFS amb `no_root_squash` | El root d'un client és root també a la carpeta compartida | Fer servir `root_squash` i limitar els clients |
 | Escapada de Docker | Des d'un contenidor es controla la màquina amfitriona | No usar `--privileged`, Docker *rootless* |
 | IPMI (RAKP, cipher 0) | Es pot obtenir el hash de la contrasenya o entrar sense contrasenya | Desactivar cipher 0, posar IPMI en una VLAN aïllada |

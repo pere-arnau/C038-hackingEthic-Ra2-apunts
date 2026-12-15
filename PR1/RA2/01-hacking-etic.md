@@ -14,11 +14,11 @@ El hacking ètic consisteix a fer servir les mateixes tècniques que un atacant 
 2. **Abast.** Està pactat què pots provar i què no.
 3. **Confidencialitat i informe.** El que trobes no surt de l'encàrrec i acaba en un informe amb propostes per corregir-ho.
 
-Si en falta alguna, ja no parlem de hacking ètic sinó d'un delicte (ho veuràs a l'apartat [2.2.1](02-codi-penal.md)).
+Si no es compleix alguna d'aquestes condicions, l'activitat deixa de ser hacking ètic i pot constituir un delicte (vegeu l'apartat [2.2.1](02-codi-penal.md)).
 
 ## Els perfils: white, black i grey hat
 
-Els termes venen de les pel·lícules de l'oest, on el bo portava barret blanc i el dolent, barret negre.
+Els termes provenen de la convenció del cinema de l'oest, en què el barret blanc identificava el protagonista i el barret negre, l'antagonista.
 
 - **White hat (barret blanc).** És el professional que treballa amb permís: el pentester, l'auditor o l'equip que una empresa contracta per posar-se a prova.
 - **Black hat (barret negre).** És qui ataca sense permís per treure'n diners, sabotejar o espiar. És delinqüència informàtica.
@@ -52,7 +52,7 @@ flowchart LR
     F --> G[7. Informe]
 ```
 
-Un atacant real afegiria dues fases més: **mantenir l'accés** (deixar una porta del darrere) i **esborrar el rastre**. L'auditor fa just el contrari: ho documenta tot i, en acabar, retira qualsevol cosa que hagi deixat al sistema.
+Un atacant real afegiria dues fases més: **mantenir l'accés** (instal·lar un mecanisme d'accés persistent o *backdoor*) i **esborrar el rastre**. L'auditor actua a la inversa: ho documenta tot i, en acabar, retira qualsevol cosa que hagi deixat al sistema.
 
 ## El cicle de vida d'un atac
 

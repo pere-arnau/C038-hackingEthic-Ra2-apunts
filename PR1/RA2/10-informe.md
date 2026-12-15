@@ -6,14 +6,14 @@
 
 # 2.8 · Informe i proposta de millora
 
-L'informe és el resultat final de l'auditoria. Si una troballa no és a l'informe, per al client és com si no existís.
+L'informe és el resultat final de l'auditoria. Una troballa que no consta a l'informe no arriba al client i, per tant, no es corregeix.
 
 ## Dos lectors diferents
 
 Un informe té dos públics, i cadascun necessita una part diferent:
 
 - **La direcció** vol saber quin és el risc i què ha de decidir, sense detalls tècnics. Per a ella hi ha el **resum executiu**: una pàgina, llenguatge clar, el risc global i les tres o quatre accions més urgents.
-- **L'equip tècnic** necessita saber exactament què passa i com arreglar-ho. Per a ell hi ha les **fitxes de troballes** i el pla de remediació.
+- **L'equip tècnic** necessita saber exactament què passa i com corregir-ho. Per a ell hi ha les **fitxes de troballes** i el pla de remediació.
 
 ## Estructura de l'informe
 
@@ -47,7 +47,7 @@ Cada troballa es descriu sempre amb els mateixos camps. Un exemple:
 - Escriu de manera **objectiva i verificable**: cada afirmació amb la seva evidència.
 - **Ordena per gravetat**, de crítica a baixa.
 - Cada troballa té una **recomanació concreta**, no «millorar la seguretat».
-- **Protegeix l'informe**: conté informació sensible (contrasenyes, IP, vulnerabilitats). Tapa les contrasenyes a les captures i no el pugis a llocs públics.
+- **Protegeix l'informe**: conté informació sensible (contrasenyes, IP, vulnerabilitats). Oculta les contrasenyes a les captures i no el publiquis en cap espai d'accés públic.
 - Revisa l'ortografia i la coherència de noms, IP i notes en tot el document.
 
 ---

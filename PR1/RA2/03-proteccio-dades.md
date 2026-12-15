@@ -18,11 +18,11 @@ Una **dada personal** és qualsevol informació que identifica o pot identificar
 
 Un grup té **protecció reforçada**, les **dades especialment sensibles** (art. 9): salut, origen racial o ètnic, opinions polítiques, creences, orientació sexual, dades biomètriques o genètiques. El seu tractament està molt més restringit.
 
-Compte amb la diferència entre **seguretat de dades** i **protecció de dades**: la seguretat (xifrar, controlar accessos) és una *part* de la protecció de dades, no un sinònim. Es poden tenir dades molt ben protegides tècnicament i, tot i així, estar incomplint la llei (per exemple, usant-les per a una finalitat no permesa).
+Cal distingir entre **seguretat de dades** i **protecció de dades**: la seguretat (xifrar, controlar accessos) és una *part* de la protecció de dades, no un sinònim. Es poden tenir dades molt ben protegides tècnicament i, tot i així, estar incomplint la llei (per exemple, usant-les per a una finalitat no permesa).
 
 ## Qui intervé
 
-No tothom que toca les dades té el mateix paper:
+No totes les persones que tracten les dades tenen el mateix paper:
 
 - **Interessat:** la persona a qui pertanyen les dades (el client).
 - **Responsable del tractament:** qui decideix *per què* i *com* es tracten les dades (l'empresa). Tria la base jurídica, informa les persones i ha de poder demostrar que compleix.
@@ -33,14 +33,14 @@ Per això, el contracte entre el responsable i l'encarregat ha d'incloure una cl
 
 ## Per què afecta un auditor
 
-Durant una auditoria és molt fàcil trobar dades personals: usuaris de l'Active Directory, correus, IP de visitants d'una web o bases de dades de clients. Encara que no les busquis, quan les tens davant les estàs **tractant**, i per tant has de complir la llei. Davant del client, ets l'**encarregat del tractament**.
+Durant una auditoria és habitual trobar dades personals: usuaris de l'Active Directory, correus, IP de visitants d'una web o bases de dades de clients. Encara que no les busquis, quan les tens davant les estàs **tractant**, i per tant has de complir la llei. Davant del client, ets l'**encarregat del tractament**.
 
 ## Els principis que has de conèixer
 
 L'article 5 del RGPD fixa els principis bàsics, que s'apliquen durant **tot el cicle de vida** de les dades:
 
 - **Licitud, lleialtat i transparència.** Tenir una base jurídica i explicar què es fa.
-- **Limitació de la finalitat.** Les dades només es poden fer servir per a allò per a què es van obtenir. Les d'una auditoria serveixen per a l'auditoria i prou.
+- **Limitació de la finalitat.** Les dades només es poden fer servir per a allò per a què es van obtenir. Les dades obtingudes en una auditoria només es poden utilitzar per a l'auditoria.
 - **Minimització.** Només es recull el que és imprescindible. Per demostrar que una base de dades és accessible n'hi ha prou amb una captura d'una fila, no cal copiar-la sencera.
 - **Exactitud.** Mantenir les dades correctes i actualitzades.
 - **Limitació del termini.** Les dades s'esborren quan ja no calen.
@@ -56,7 +56,7 @@ Per tractar dades personals cal sempre una **base jurídica** (art. 6). Les prin
 - **Obligació legal:** una norma obliga l'empresa a tractar-les.
 - **Altres:** interessos vitals, missió d'interès públic o interès legítim, quan es compleixen els requisits.
 
-El consentiment **no és l'única base**; la que toca depèn de la finalitat i les circumstàncies. Quan es fa servir el consentiment, ha de ser **lliure, específic, informat i inequívoc**: una acció afirmativa clara, com una casella *no* premarcada. El silenci, la inacció o una casella ja marcada no són un consentiment vàlid.
+El consentiment **no és l'única base**; la base aplicable depèn de la finalitat i les circumstàncies. Quan es fa servir el consentiment, ha de ser **lliure, específic, informat i inequívoc**: una acció afirmativa clara, com una casella *no* premarcada. El silenci, la inacció o una casella ja marcada no són un consentiment vàlid.
 
 ## El cicle de vida de les dades
 
@@ -81,7 +81,7 @@ L'empresa necessita un **procediment** per atendre'ls: rebre la petició, verifi
 
 ## Bretxes de seguretat
 
-Una **bretxa** és qualsevol incident que fa que unes dades personals es perdin, es filtrin o les vegi qui no hauria de veure-les (per exemple, un correu amb un Excel de clients enviat a qui no toca). L'ordre d'actuació és:
+Una **bretxa** és qualsevol incident que fa que unes dades personals es perdin, es filtrin o les vegi qui no hauria de veure-les (per exemple, un correu amb un full de càlcul de clients enviat a un destinatari no autoritzat). L'ordre d'actuació és:
 
 ```mermaid
 flowchart LR
@@ -95,7 +95,7 @@ El responsable ha de notificar la bretxa a l'autoritat de control, sense dilaci�
 
 ## Privacitat des del disseny i avaluació d'impacte
 
-Val més prevenir que corregir:
+El RGPD prioritza la prevenció per davant de la correcció:
 
 - **Privacitat des del disseny i per defecte** (art. 25): incorporar la protecció de dades des de la planificació d'un producte (minimització, accés restringit, configuració privada per defecte).
 - **Avaluació d'impacte (AIPD/EIPD)** (art. 35): fer-la *abans* del tractament quan és probable que comporti un risc alt per als drets de les persones, per detectar i reduir els riscos a temps.
@@ -109,7 +109,7 @@ Imagina que l'empresa del cas vol afegir a l'aplicació un sistema que **analitz
 | 1. Descripció | Què es tracta (historial de compres), finalitat (recomanacions), qui hi accedeix i la base jurídica. |
 | 2. Necessitat i proporcionalitat | Es recullen només les dades justes? Hi ha una alternativa menys intrusiva? |
 | 3. Riscos | Per exemple: perfils que discriminen, accés indegut, conservació excessiva. |
-| 4. Mesures | Minimització, seudonimització, control d'accés, dret d'oposició fàcil, termini de conservació. |
+| 4. Mesures | Minimització, seudonimització, control d'accés, procediment senzill per exercir el dret d'oposició, termini de conservació. |
 | 5. Risc residual i decisió | Si després de les mesures el risc segueix sent alt, cal consultar l'autoritat de control abans de començar. |
 
 ## El contracte amb l'encarregat

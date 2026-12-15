@@ -29,7 +29,7 @@ Si en falta una, el protocol és vulnerable encara que «vagi xifrat». Per exem
 
 ## Protocols insegurs i les seves alternatives
 
-**Telnet, FTP i HTTP** envien les contrasenyes i les dades en text pla. Amb Wireshark es veuen a simple vista. Se substitueixen per **SSH, SFTP i HTTPS**.
+**Telnet, FTP i HTTP** envien les contrasenyes i les dades en text pla. Amb Wireshark es poden llegir directament a la captura. Se substitueixen per **SSH, SFTP i HTTPS**.
 
 **TLS antic** (SSLv3, TLS 1.0 i 1.1) fa servir algorismes que ja s'han trencat. Ara s'ha de fer servir **TLS 1.2 o 1.3**. Es pot comprovar amb `nmap --script ssl-enum-ciphers -p 443 <IP>`.
 

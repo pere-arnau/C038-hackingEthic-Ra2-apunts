@@ -8,11 +8,11 @@
 
 ## Per què és la fase més important
 
-Com més coses saps de l'objectiu, més fàcil és trobar-hi punts febles. La recollida d'informació, o **reconeixement**, pot ser passiva o activa.
+Com més informació es té de l'objectiu, més probable és identificar-ne els punts febles. La recollida d'informació, o **reconeixement**, pot ser passiva o activa.
 
 ```mermaid
 flowchart LR
-    subgraph P["Passiu (OSINT): no toca l'objectiu"]
+    subgraph P["Passiu (OSINT): no interactua amb l'objectiu"]
         W[WHOIS i DNS públic]
         C[Certificats: crt.sh]
         G[Cercadors i Shodan]
@@ -56,7 +56,7 @@ Un cop saps que hi ha un servei, l'enumeració n'extreu tot el que pugui: usuari
 
 ## Fer-ho amb discreció
 
-Un escaneig massa agressiu pot saturar un servei fràgil, com un DHCP o un dispositiu IoT, o fer saltar totes les alarmes. Un bon auditor limita l'abast, ajusta la velocitat (les plantilles van de `-T0`, la més lenta, a `-T5`, la més ràpida) i no repeteix escanejos complets sense motiu.
+Un escaneig massa agressiu pot saturar un servei fràgil, com un DHCP o un dispositiu IoT, o activar els sistemes de detecció. Un bon auditor limita l'abast, ajusta la velocitat (les plantilles van de `-T0`, la més lenta, a `-T5`, la més ràpida) i no repeteix escanejos complets sense motiu.
 
 ## Al PR1
 
@@ -66,7 +66,7 @@ sudo nmap -sS -sV -O -T3 -p- 192.168.62.131-134 -oA pr1_tcp   # tots els ports T
 sudo nmap -sU --top-ports 50 192.168.62.131-134 -oA pr1_udp   # els 50 ports UDP més habituals
 ```
 
-Hauries d'acabar amb el mapa de la xarxa (US1 com a porta d'enllaç i la resta de servidors) i la llista de serveis de cada màquina: SSH, DNS, DHCP, TFTP, HTTP, MariaDB, RADIUS...
+El resultat d'aquesta fase és el mapa de la xarxa (US1 com a porta d'enllaç i la resta de servidors) i la llista de serveis de cada màquina: SSH, DNS, DHCP, TFTP, HTTP, MariaDB, RADIUS...
 
 ---
 

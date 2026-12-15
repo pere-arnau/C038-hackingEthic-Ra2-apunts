@@ -8,7 +8,7 @@
 
 ## On treballarem
 
-Tota la RA2 es fa sobre la infraestructura que ja has muntat al PR1. Tu fas d'**auditor** des d'**UD1** (o des d'una Kali, si ho prefereixes) i analitzes les màquines del teu grup com si fossin les d'una empresa que t'ha contractat. Tot passa per la **xarxa Host-Only**, que no surt del teu portàtil: per això pots escanejar sense molestar ningú.
+Tota la RA2 es fa sobre la infraestructura que ja has muntat al PR1. Tu fas d'**auditor** des d'**UD1** (o des d'una Kali, si ho prefereixes) i analitzes les màquines del teu grup com si fossin les d'una empresa que t'ha contractat. Tot el trànsit circula per la **xarxa Host-Only**, que és interna a l'equip amfitrió: per això els escanejos no afecten cap altre equip ni cap altra xarxa.
 
 ```mermaid
 flowchart LR
@@ -34,13 +34,13 @@ Les adreces són d'exemple: fes servir les del teu grup. Els servidors de Vagran
 
 **Actiu.** És qualsevol cosa que té valor per a l'organització i que, per tant, cal protegir: un servidor, un servei, unes dades o fins i tot una persona.
 
-**Vulnerabilitat.** És una debilitat d'un actiu: un error de programació, una configuració deixada per defecte o una contrasenya feble. Per si sola no fa mal, però obre una porta.
+**Vulnerabilitat.** És una debilitat d'un actiu: un error de programació, una configuració deixada per defecte o una contrasenya feble. Per si sola no causa cap dany, però fa possible un atac.
 
-**Amenaça.** És qui o què pot aprofitar aquesta porta: un atacant, un programari maliciós o un error humà.
+**Amenaça.** És qui o què pot aprofitar aquesta debilitat: un atacant, un programari maliciós o un error humà.
 
-**Risc.** És la combinació de les dues coses anteriors: com de probable és que l'amenaça aprofiti la vulnerabilitat i quin mal faria si ho fes. Per això es diu que *risc = probabilitat × impacte*.
+**Risc.** És la combinació de les dues coses anteriors: com de probable és que l'amenaça aprofiti la vulnerabilitat i quin dany causaria si ho fes. Per això es diu que *risc = probabilitat × impacte*.
 
-**Exploit i payload.** L'exploit és la tècnica o el codi que aprofita la vulnerabilitat per entrar. El payload és el que s'executa un cop dins: una ordre, una consola remota o un programa.
+**Exploit i payload.** L'exploit és la tècnica o el codi que aprofita la vulnerabilitat per entrar. El payload és el que s'executa un cop obtingut l'accés: una ordre, una consola remota o un programa.
 
 **CVE i CWE.** Un CVE és el nom públic i únic d'una vulnerabilitat concreta (per exemple, CVE-2024-6387). Un CWE és la *família* a què pertany (per exemple, CWE-89, injecció SQL).
 
@@ -48,11 +48,11 @@ Les adreces són d'exemple: fes servir les del teu grup. Els servidors de Vagran
 
 **RoE (Rules of Engagement).** És l'acord que fixa què pots provar, quan i fins on. Sense aquest acord, el que fas no és una auditoria.
 
-**PoC (Proof of Concept).** És la demostració controlada que una vulnerabilitat es pot aprofitar de debò, feta sense causar danys.
+**PoC (Proof of Concept).** És la demostració controlada que una vulnerabilitat es pot aprofitar realment, feta sense causar danys.
 
 **Fals positiu.** Passa quan una eina avisa d'una vulnerabilitat que en realitat no existeix. El contrari, quan l'eina no detecta una vulnerabilitat que sí que hi és, s'anomena **fals negatiu**.
 
-**OSINT.** És la informació que s'obté de fonts obertes i públiques (cercadors, registres DNS, xarxes socials) sense tocar els sistemes de l'objectiu.
+**OSINT.** És la informació que s'obté de fonts obertes i públiques (cercadors, registres DNS, xarxes socials) sense interactuar amb els sistemes de l'objectiu.
 
 ---
 

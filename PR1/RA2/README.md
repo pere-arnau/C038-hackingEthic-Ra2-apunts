@@ -6,7 +6,7 @@ Apunts de consulta del mòdul **C038 (MP22) Ciberseguretat i hacking ètic** (CF
 
 > **Regla d'or:** sense autorització escrita no hi ha hacking ètic. Totes les proves es fan només en un laboratori aïllat i propi (per exemple, Kali contra Metasploitable 2 o DVWA a la xarxa Host-Only), mai contra xarxes ni serveis reals. Cada prova ofensiva comença pel marc legal (autorització, abast, art. 197 bis del Codi Penal) i acaba amb la contramesura o la detecció.
 
-Versió 1.0 · 11/12/2026 · En PDF: [`pdf/PR1_C038_RA2_Guia.pdf`](pdf/PR1_C038_RA2_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md) ([PDF](pdf/PR1_C038_RA2_Resum.pdf))
+Versió 1.2 · 15/12/2026 · En PDF: [`pdf/PR1_C038_RA2_Guia.pdf`](pdf/PR1_C038_RA2_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md) ([PDF](pdf/PR1_C038_RA2_Resum.pdf))
 
 ## Índex
 
